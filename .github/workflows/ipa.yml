@@ -12,121 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descomprimir el proyecto
-        run: unzip -q 'Prado-iPhone(1).zip' -d source
-      - name: Aplicar la actualización 1.1
         run: |
-          base64 -D <<'PRADO_PATCH' | gzip -dc > prado-1.1.patch
-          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
-          PRADO_PATCH
-          git apply --directory=source prado-1.1.patch
-          shasum -a 256 -c <<'PRADO_HASHES'
-          7dcd8522aa6f3fcdf64f81e265bb2a0c258d561d06316bbbdf4b42eedba440bc  source/Prado/MeadowScene.swift
-          f5fda3c99c64fb00d952c7e1a3ca0cd68e5cedf79fc514664dcf449063c1d5a0  source/Prado.xcodeproj/project.pbxproj
-          PRADO_HASHES
+          shasum -a 256 -c <<'CHECKSUM'
+          bf88f2c7fbacba32fdf74951c21ceccde9331286f7106471799c186bdbb5afd4  Prado-iPhone(1).zip
+          CHECKSUM
+          unzip -q 'Prado-iPhone(1).zip' -d source
       - name: Compilar y empaquetar
         run: bash source/scripts/build-ipa.sh
       - name: Guardar IPA sin firmar
@@ -135,3 +25,13 @@ jobs:
           name: Prado-IPA
           path: source/build/Prado.ipa
           if-no-files-found: error
+      - name: Probar el arranque en el simulador
+        working-directory: source
+        run: bash scripts/test-launch.sh
+      - name: Guardar capturas del simulador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prado-Simulador
+          path: source/build/*.png
+          if-no-files-found: warn
