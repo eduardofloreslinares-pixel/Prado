@@ -1,0 +1,23 @@
+name: Compilar IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir el proyecto
+        run: unzip -q 'Prado-iPhone(1).zip' -d source
+      - name: Compilar y empaquetar
+        run: bash source/scripts/build-ipa.sh
+      - name: Guardar IPA sin firmar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prado-IPA
+          path: source/build/Prado.ipa
+          if-no-files-found: error
